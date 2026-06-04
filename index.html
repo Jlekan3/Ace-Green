@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ace Green Landscaping - Professional landscaping and outdoor space design in Accra, Ghana. Landscape design, garden maintenance, pergola construction, lawn installation and more.">
+    <meta name="keywords" content="landscaping Accra, garden design Ghana, pergola construction Accra, lawn installation, outdoor design Ghana">
+    <meta name="author" content="Ace Green Landscaping">
+    <meta property="og:title" content="Ace Green Landscaping | Transforming Outdoor Spaces">
+    <meta property="og:description" content="Premium landscaping and outdoor design services in Accra, Ghana.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <title>Ace Green Landscaping | Transforming Outdoor Spaces into Beautiful Living Environments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0A1A7A;
+            --dark: #08145E;
+            --gold: #7CB342;
+            --gold-light: #AED581;
+            --bg: #F8F9FA;
+            --text: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0,0,0,0.12);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.18);
+            --radius: 12px;
+            --transition: all 0.4s cubic-bezier(0.25,0.8,0.25,1);
+        }
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;font-size:16px}
+        body{font-family:'Open Sans',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;line-height:1.7}
+        h1,h2,h3,h4,h5{font-family:'Poppins',sans-serif;line-height:1.3}
+        a{text-decoration:none;color:inherit}
+        img{max-width:100%;display:block}
+        ul{list-style:none}
+
+        /* ── UTILITIES ── */
+        .container{max-width:1280px;margin:0 auto;padding:0 2rem}
+        .sec{padding:100px 0}
+        .sec-head{text-align:center;margin-bottom:70px}
+        .badge{display:inline-block;background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;font-size:.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;border-radius:50px;margin-bottom:16px}
+        .sec-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--primary);margin-bottom:20px}
+        .sec-title span{color:var(--gold)}
+        .divider{width:70px;height:4px;background:linear-gradient(to right,var(--primary),var(--gold));margin:20px auto;border-radius:2px}
+        .sec-sub{font-size:1.05rem;color:var(--text-light);max-width:600px;margin:0 auto;line-height:1.85}
+        .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:600;font-size:.95rem;cursor:pointer;transition:var(--transition);border:none;text-decoration:none}
+        .btn-green{background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;box-shadow:0 8px 30px rgba(10,26,122,.4)}
+        .btn-green:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(10,26,122,.5)}
+        .btn-gold{background:linear-gradient(135deg,var(--gold),#689F38);color:#fff;box-shadow:0 8px 30px rgba(124,179,66,.4)}
+        .btn-gold:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(124,179,66,.5)}
+        .btn-outline{background:transparent;color:#fff;border:2px solid #fff}
+        .btn-outline:hover{background:#fff;color:var(--primary);transform:translateY(-3px)}
+
+        /* ── ANIMATIONS ── */
+        .fade-up{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+        .fade-left{opacity:0;transform:translateX(-50px);transition:opacity .7s ease,transform .7s ease}
+        .fade-right{opacity:0;transform:translateX(50px);transition:opacity .7s ease,transform .7s ease}
+        .fade-up.vis,.fade-left.vis,.fade-right.vis{opacity:1;transform:none}
+        .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+        .d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+        .d7{transition-delay:.7s}.d8{transition-delay:.8s}
+
+        /* ── NAVBAR ── */
+        .nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 0;transition:var(--transition)}
+        .nav.scrolled{background:rgba(10,26,122,.97);backdrop-filter:blur(20px);padding:12px 0;box-shadow:0 4px 30px rgba(0,0,0,.2)}
+        .nav .container{display:flex;align-items:center;justify-content:space-between}
+        .nav-logo img{height:54px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.3));transition:var(--transition)}
+        .nav.scrolled .nav-logo img{height:44px}
+        .nav-links{display:flex;align-items:center;gap:34px}
+        .nav-links a{color:#fff;font-family:'Poppins',sans-serif;font-weight:500;font-size:.9rem;position:relative;transition:var(--transition);text-shadow:0 1px 4px rgba(0,0,0,.3)}
+        .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+        .nav-links a:hover{color:var(--gold)}
+        .nav-links a:hover::after{width:100%}
+        .nav-cta{background:linear-gradient(135deg,var(--gold),#689F38)!important;padding:10px 22px!important;border-radius:50px!important;text-shadow:none!important;box-shadow:0 4px 20px rgba(124,179,66,.4)}
+        .nav-cta::after{display:none!important}
+        .nav-cta:hover{color:#fff!important;transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,179,66,.5)}
+        .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;background:none;border:none}
+        .hamburger span{width:28px;height:3px;background:#fff;border-radius:3px;transition:var(--transition)}
+        .hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,6px)}
+        .hamburger.open span:nth-child(2){opacity:0}
+        .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-6px)}
+        .mob-nav{position:fixed;inset:0;background:rgba(10,26,122,.98);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;transform:translateX(100%);transition:transform .4s cubic-bezier(.77,0,.175,1)}
+        .mob-nav.open{transform:translateX(0)}
+        .mob-nav a{color:#fff;font-family:'Poppins',sans-serif;font-size:1.6rem;font-weight:600;transition:color .3s}
+        .mob-nav a:hover{color:var(--gold)}
+        .mob-close{position:absolute;top:24px;right:24px;background:none;border:none;color:#fff;font-size:2.2rem;cursor:pointer;line-height:1}
+
+        /* ── HERO ── */
+        .hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:center;overflow:hidden}
+        .hero-bg{position:absolute;inset:0;background:url('images/back1.webp') center/cover no-repeat;background-attachment:fixed}
+        .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,26,122,.82) 0%,rgba(10,26,122,.55) 50%,rgba(0,0,0,.45) 100%)}
+        .hero-content{position:relative;z-index:2;max-width:740px}
+        .hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(124,179,66,.2);border:1px solid rgba(124,179,66,.5);color:var(--gold-light);padding:8px 20px;border-radius:50px;font-size:.8rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;backdrop-filter:blur(10px)}
+        .hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:900;color:#fff;margin-bottom:22px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+        .hero h1 span{color:var(--gold-light)}
+        .hero p{font-size:clamp(.95rem,1.8vw,1.15rem);color:rgba(255,255,255,.9);margin-bottom:40px;max-width:550px;line-height:1.85}
+        .hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+        .hero-stats{position:absolute;bottom:0;right:0;display:flex;z-index:2}
+        .hero-stat{background:rgba(255,255,255,.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.2);padding:22px 32px;text-align:center;color:#fff}
+        .hero-stat:first-child{border-radius:12px 0 0 12px}
+        .hero-stat:last-child{border-radius:0 12px 12px 0}
+        .hero-num{font-family:'Poppins',sans-serif;font-size:1.9rem;font-weight:800;color:var(--gold-light);display:block}
+        .hero-lbl{font-size:.75rem;opacity:.85;text-transform:uppercase;letter-spacing:1px}
+        .scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.65);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite}
+        @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+        /* ── ABOUT ── */
+        .about{background:#fff}
+        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+        .about-imgs{position:relative}
+        .about-main{width:100%;height:500px;object-fit:cover;border-radius:20px;box-shadow:var(--shadow)}
+        .about-thumb{position:absolute;bottom:-40px;right:-40px;width:210px;height:210px;object-fit:cover;border-radius:16px;border:6px solid #fff;box-shadow:var(--shadow)}
+        .about-float{position:absolute;top:30px;left:-20px;background:linear-gradient(135deg,var(--gold),#689F38);color:#fff;padding:16px 22px;border-radius:12px;box-shadow:0 10px 30px rgba(124,179,66,.4);text-align:center}
+        .about-float strong{font-family:'Poppins',sans-serif;font-size:2rem;font-weight:800;display:block}
+        .about-float span{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+        .about-content .sec-head{text-align:left;margin-bottom:28px}
+        .about-content .divider{margin:0 0 20px}
+        .about-text{color:var(--text-light);line-height:1.9;margin-bottom:18px;font-size:.97rem}
+        .about-checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+        .about-check{display:flex;align-items:center;gap:10px;font-weight:500;font-size:.92rem}
+        .about-check i{color:var(--gold);font-size:1rem}
+
+        /* ── SERVICES ── */
+        .services{background:var(--bg)}
+        .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+        .svc-card{background:#fff;border-radius:var(--radius);padding:38px 26px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:var(--transition);position:relative;overflow:hidden}
+        .svc-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:4px;background:linear-gradient(to right,var(--primary),var(--gold));transform:scaleX(0);transition:transform .4s}
+        .svc-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg)}
+        .svc-card:hover::after{transform:scaleX(1)}
+        .svc-icon{width:78px;height:78px;background:linear-gradient(135deg,rgba(10,26,122,.08),rgba(124,179,66,.1));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;transition:var(--transition)}
+        .svc-card:hover .svc-icon{background:linear-gradient(135deg,var(--primary),var(--dark))}
+        .svc-icon i{font-size:1.9rem;color:var(--gold);transition:var(--transition)}
+        .svc-card:hover .svc-icon i{color:#fff}
+        .svc-title{font-size:1.05rem;font-weight:700;color:var(--primary);margin-bottom:10px}
+        .svc-desc{font-size:.88rem;color:var(--text-light);line-height:1.7}
+
+        /* ── WHY US ── */
+        .why{position:relative;background:url('images/back 2.webp') center/cover fixed no-repeat;overflow:hidden}
+        .why-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,26,122,.93),rgba(0,0,0,.87))}
+        .why .container{position:relative;z-index:2}
+        .why .sec-title{color:#fff}
+        .why .sec-sub{color:rgba(255,255,255,.8)}
+        .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+        .why-card{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:38px 28px;text-align:center;transition:var(--transition)}
+        .why-card:hover{background:rgba(255,255,255,.1);transform:translateY(-8px);border-color:var(--gold)}
+        .why-icon{width:68px;height:68px;background:linear-gradient(135deg,var(--gold),#689F38);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;box-shadow:0 8px 25px rgba(124,179,66,.3)}
+        .why-icon i{font-size:1.7rem;color:#fff}
+        .why-title{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:10px}
+        .why-desc{font-size:.88rem;color:rgba(255,255,255,.75);line-height:1.7}
+
+        /* ── PORTFOLIO ── */
+        .portfolio{background:#fff}
+        .port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+        .port-item{position:relative;overflow:hidden;border-radius:var(--radius);cursor:pointer}
+        .port-item:nth-child(1){grid-row:span 2}
+        .port-item:nth-child(4){grid-column:span 2}
+        .port-item img{width:100%;height:100%;min-height:260px;object-fit:cover;transition:transform .6s ease}
+        .port-item:nth-child(1) img{min-height:550px}
+        .port-item:nth-child(4) img{min-height:260px}
+        .port-item:hover img{transform:scale(1.08)}
+        .port-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,26,122,.9) 0%,transparent 55%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:26px}
+        .port-item:hover .port-ov{opacity:1}
+        .port-info h4{color:#fff;font-size:1.05rem;font-weight:700;margin-bottom:3px}
+        .port-info p{color:var(--gold-light);font-size:.82rem}
+        .port-zoom{position:absolute;top:18px;right:18px;width:42px;height:42px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.5);transition:all .3s}
+        .port-item:hover .port-zoom{opacity:1;transform:scale(1)}
+        .port-zoom i{color:var(--primary)}
+
+        /* ── BEFORE AFTER ── */
+        .ba{background:var(--bg)}
+        .ba-img-wrap{max-width:800px;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg)}
+        .ba-img-wrap img{width:100%;display:block;transition:transform .5s ease}
+        .ba-img-wrap:hover img{transform:scale(1.02)}
+
+        /* ── TESTIMONIALS ── */
+        .testi{background:var(--bg)}
+        .testi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+        .testi-card{background:#fff;border-radius:var(--radius);padding:38px;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:var(--transition);position:relative}
+        .testi-card::before{content:'\201C';font-family:Georgia,serif;font-size:5.5rem;color:rgba(10,26,122,.08);position:absolute;top:-8px;left:22px;line-height:1}
+        .testi-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+        .stars{display:flex;gap:4px;margin-bottom:14px}
+        .stars i{color:var(--gold);font-size:.95rem}
+        .testi-text{color:var(--text-light);font-size:.92rem;line-height:1.85;margin-bottom:26px;font-style:italic}
+        .testi-author{display:flex;align-items:center;gap:14px}
+        .t-avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--dark));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;flex-shrink:0}
+        .t-info h4{font-size:.95rem;font-weight:700;color:var(--primary)}
+        .t-info span{font-size:.82rem;color:var(--text-light)}
+
+        /* ── CTA BANNER ── */
+        .cta-strip{position:relative;background:url('images/back 3.webp') center/cover fixed no-repeat;overflow:hidden}
+        .cta-strip-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,26,122,.92),rgba(0,0,0,.82))}
+        .cta-strip .container{position:relative;z-index:2;text-align:center;padding:90px 2rem}
+        .cta-strip h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:18px}
+        .cta-strip p{font-size:1.05rem;color:rgba(255,255,255,.85);margin-bottom:38px;max-width:580px;margin-left:auto;margin-right:auto}
+        .cta-btns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+
+        /* ── CONTACT ── */
+        .contact{background:#fff}
+        .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px}
+        .c-info{background:linear-gradient(135deg,var(--primary),var(--dark));border-radius:20px;padding:48px 38px;color:#fff}
+        .c-info h3{font-size:1.7rem;font-weight:700;margin-bottom:10px}
+        .c-info>p{color:rgba(255,255,255,.8);margin-bottom:38px;font-size:.95rem}
+        .c-item{display:flex;align-items:flex-start;gap:18px;margin-bottom:28px}
+        .c-item-ico{width:46px;height:46px;background:rgba(255,255,255,.15);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .c-item-ico i{font-size:1.1rem}
+        .c-item-body h4{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--gold-light);margin-bottom:3px}
+        .c-item-body p,.c-item-body a{color:rgba(255,255,255,.9);font-size:.92rem;line-height:1.6}
+        .c-socials{display:flex;gap:10px;margin-top:36px}
+        .c-soc{width:42px;height:42px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;transition:var(--transition)}
+        .c-soc:hover{background:var(--gold);transform:translateY(-3px)}
+        .c-form-wrap{background:var(--bg);border-radius:20px;padding:48px 38px}
+        .c-form-wrap h3{font-size:1.7rem;font-weight:700;color:var(--primary);margin-bottom:8px}
+        .c-form-wrap>p{color:var(--text-light);margin-bottom:32px;font-size:.95rem}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+        .fg{margin-bottom:18px}
+        .fg label{display:block;font-weight:600;font-size:.87rem;color:var(--text);margin-bottom:7px}
+        .fg input,.fg select,.fg textarea{width:100%;padding:13px 16px;border:2px solid #e8e8e8;border-radius:10px;font-family:'Open Sans',sans-serif;font-size:.92rem;color:var(--text);background:#fff;transition:var(--transition);outline:none;-webkit-appearance:none;appearance:none}
+        .fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(10,26,122,.1)}
+        .fg textarea{resize:vertical;min-height:128px}
+        .form-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--primary),var(--dark));color:#fff;border:none;border-radius:50px;font-family:'Poppins',sans-serif;font-weight:700;font-size:.97rem;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 30px rgba(10,26,122,.3)}
+        .form-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(10,26,122,.4)}
+
+        /* ── MAP ── */
+        .map-sec{height:420px;position:relative;overflow:hidden}
+        .map-sec iframe{width:100%;height:100%;border:none}
+        .map-card{position:absolute;top:22px;left:22px;background:#fff;padding:18px 22px;border-radius:12px;box-shadow:var(--shadow);max-width:250px}
+        .map-card h4{font-size:.95rem;font-weight:700;color:var(--primary);margin-bottom:5px}
+        .map-card p{font-size:.82rem;color:var(--text-light);line-height:1.55}
+
+        /* ── FOOTER ── */
+        footer{background:#0A1A7A;color:rgba(255,255,255,.75)}
+        .footer-top{padding:76px 0 48px}
+        .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:46px}
+        .f-brand img{height:58px;margin-bottom:18px;filter:brightness(0) invert(1) opacity(.9)}
+        .f-brand p{font-size:.87rem;line-height:1.85;margin-bottom:26px;color:rgba(255,255,255,.6)}
+        .f-socials{display:flex;gap:10px}
+        .f-soc{width:38px;height:38px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.85rem;transition:var(--transition)}
+        .f-soc:hover{background:var(--gold);transform:translateY(-3px)}
+        .f-col h4{font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;color:#fff;margin-bottom:22px;padding-bottom:11px;position:relative}
+        .f-col h4::after{content:'';position:absolute;bottom:0;left:0;width:34px;height:3px;background:var(--gold);border-radius:2px}
+        .f-links{display:flex;flex-direction:column;gap:9px}
+        .f-links a{font-size:.87rem;color:rgba(255,255,255,.6);transition:var(--transition);display:flex;align-items:center;gap:7px}
+        .f-links a::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.7;flex-shrink:0}
+        .f-links a:hover{color:var(--gold);transform:translateX(4px)}
+        .f-contact-item{display:flex;gap:11px;margin-bottom:14px;font-size:.87rem;color:rgba(255,255,255,.6)}
+        .f-contact-item i{color:var(--gold);flex-shrink:0;margin-top:3px}
+        .footer-bot{border-top:1px solid rgba(255,255,255,.08);padding:22px 0}
+        .footer-bot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+        .footer-bot p{font-size:.82rem;color:rgba(255,255,255,.45)}
+        .footer-bot-links{display:flex;gap:22px}
+        .footer-bot-links a{font-size:.82rem;color:rgba(255,255,255,.45);transition:color .3s}
+        .footer-bot-links a:hover{color:var(--gold)}
+
+        /* ── FLOATING ── */
+        .floats{position:fixed;bottom:30px;right:30px;display:flex;flex-direction:column;gap:11px;z-index:999}
+        .float-btn{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:var(--transition);font-size:1.35rem;color:#fff;border:none;cursor:pointer}
+        .float-btn:hover{transform:scale(1.12) translateY(-3px)}
+        .float-wa{background:#25D366;box-shadow:0 6px 24px rgba(37,211,102,.4)}
+        .float-call{background:var(--primary);box-shadow:0 6px 24px rgba(10,26,122,.4)}
+        .float-top{background:var(--gold);box-shadow:0 6px 24px rgba(124,179,66,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+        .float-top.show{opacity:1;pointer-events:all}
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:1100px){
+            .svc-grid{grid-template-columns:repeat(2,1fr)}
+            .footer-grid{grid-template-columns:1fr 1fr}
+        }
+        @media(max-width:900px){
+            .about-grid{grid-template-columns:1fr;gap:56px}
+            .about-thumb{display:none}
+            .why-grid{grid-template-columns:repeat(2,1fr)}
+            .contact-grid{grid-template-columns:1fr}
+            .port-grid{grid-template-columns:repeat(2,1fr)}
+            .port-item:nth-child(1){grid-row:span 1}
+            .port-item:nth-child(4){grid-column:span 1}
+            .port-item img,.port-item:nth-child(1) img,.port-item:nth-child(4) img{min-height:220px}
+            .hero-stats{display:none}
+            .testi-grid{grid-template-columns:1fr}
+        }
+        @media(max-width:768px){
+            .sec{padding:68px 0}
+            .nav-links{display:none}
+            .hamburger{display:flex}
+            .why-grid{grid-template-columns:1fr}
+            .form-row{grid-template-columns:1fr}
+            .footer-grid{grid-template-columns:1fr}
+            .footer-bot-inner{flex-direction:column;text-align:center}
+        }
+        @media(max-width:480px){
+            .container{padding:0 1.2rem}
+            .svc-grid{grid-template-columns:1fr}
+            .port-grid{grid-template-columns:1fr}
+            .port-item:nth-child(1) img,.port-item img{min-height:240px}
+            .hero-btns{flex-direction:column}
+            .btn{width:100%;justify-content:center}
+            .c-form-wrap,.c-info{padding:34px 22px}
+            .floats{bottom:18px;right:18px}
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+        <a href="#home" class="nav-logo" aria-label="Ace Green Landscaping home">
+            <img src="images/logo.png" alt="Ace Green Landscaping">
+        </a>
+        <ul class="nav-links" role="list">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact" class="nav-cta">Get Free Quote</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <button class="mob-close" id="mobClose" aria-label="Close menu">&times;</button>
+    <a href="#home" class="mob-link">Home</a>
+    <a href="#about" class="mob-link">About</a>
+    <a href="#services" class="mob-link">Services</a>
+    <a href="#portfolio" class="mob-link">Portfolio</a>
+    <a href="#testimonials" class="mob-link">Reviews</a>
+    <a href="#contact" class="mob-link">Get Free Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home" aria-label="Hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-pill"><i class="fas fa-leaf"></i> Premium Landscaping — Accra, Ghana</div>
+            <h1>Transforming Outdoor Spaces into <span>Beautiful Living</span> Environments</h1>
+            <p>We design, build, and maintain extraordinary outdoor spaces that elevate your property and create lasting impressions — for residential and commercial clients across Accra.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-gold"><i class="fas fa-paper-plane"></i> Get Free Quote</a>
+                <a href="tel:+233504251949" class="btn btn-outline"><i class="fas fa-phone"></i> Call Now</a>
+            </div>
+        </div>
+    </div>
+    <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-num">5+</span><span class="hero-lbl">Years Experience</span></div>
+        <div class="hero-stat"><span class="hero-num">200+</span><span class="hero-lbl">Projects Done</span></div>
+        <div class="hero-stat"><span class="hero-num">100%</span><span class="hero-lbl">Satisfaction</span></div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span>Scroll</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about sec" id="about" aria-label="About us">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-imgs fade-left">
+                <img src="images/image 3.webp" alt="Ace Green Landscaping team working on a garden" class="about-main">
+                <img src="images/image 5.jpg" alt="Beautiful garden by Ace Green" class="about-thumb">
+                <div class="about-float"><strong>5+</strong><span>Years of Excellence</span></div>
+            </div>
+            <div class="about-content fade-right">
+                <div class="sec-head" style="text-align:left;margin-bottom:26px">
+                    <span class="badge">About Us</span>
+                    <h2 class="sec-title">Ghana's Premier <span>Landscaping</span> Experts</h2>
+                    <div class="divider" style="margin:0 0 0"></div>
+                </div>
+                <p class="about-text">Ace Green Landscaping is a leading landscaping and outdoor design company based in Accra, Ghana. With over five years of hands-on experience, we have built a reputation for transforming ordinary outdoor spaces into extraordinary living environments that inspire and endure.</p>
+                <p class="about-text">Our passionate team of landscape designers, horticulturists, and skilled craftsmen brings creativity, precision, and dedication to every project — from intimate residential gardens to large-scale commercial developments across the Greater Accra Region.</p>
+                <p class="about-text">We believe every outdoor space holds unique potential. Our bespoke designs blend natural beauty with functional artistry, creating environments that look stunning and actively enhance your quality of life and property value.</p>
+                <div class="about-checks">
+                    <div class="about-check"><i class="fas fa-check-circle"></i> Licensed &amp; Insured</div>
+                    <div class="about-check"><i class="fas fa-check-circle"></i> Award-Winning Designs</div>
+                    <div class="about-check"><i class="fas fa-check-circle"></i> Eco-Friendly Practices</div>
+                    <div class="about-check"><i class="fas fa-check-circle"></i> Free Consultation</div>
+                    <div class="about-check"><i class="fas fa-check-circle"></i> Satisfaction Guarantee</div>
+                    <div class="about-check"><i class="fas fa-check-circle"></i> On-Time Delivery</div>
+                </div>
+                <a href="#contact" class="btn btn-green"><i class="fas fa-arrow-right"></i> Get Started Today</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services sec" id="services" aria-label="Our services">
+    <div class="container">
+        <div class="sec-head fade-up">
+            <span class="badge">What We Do</span>
+            <h2 class="sec-title">Our Premium <span>Services</span></h2>
+            <div class="divider"></div>
+            <p class="sec-sub">From concept to completion, we offer a full suite of landscaping and outdoor design services tailored to your vision and budget.</p>
+        </div>
+        <div class="svc-grid">
+            <div class="svc-card fade-up d1">
+                <div class="svc-icon"><i class="fas fa-drafting-compass"></i></div>
+                <h3 class="svc-title">Landscape Design</h3>
+                <p class="svc-desc">Custom landscape plans crafted by expert designers to transform your outdoor vision into breathtaking reality.</p>
+            </div>
+            <div class="svc-card fade-up d2">
+                <div class="svc-icon"><i class="fas fa-seedling"></i></div>
+                <h3 class="svc-title">Garden Maintenance</h3>
+                <p class="svc-desc">Regular professional maintenance to keep your garden lush, healthy, and beautifully manicured year-round.</p>
+            </div>
+            <div class="svc-card fade-up d3">
+                <div class="svc-icon"><i class="fas fa-archway"></i></div>
+                <h3 class="svc-title">Pergola Construction</h3>
+                <p class="svc-desc">Bespoke pergolas and shade structures built with premium materials for elegant outdoor living experiences.</p>
+            </div>
+            <div class="svc-card fade-up d4">
+                <div class="svc-icon"><i class="fas fa-layer-group"></i></div>
+                <h3 class="svc-title">Lawn Installation</h3>
+                <p class="svc-desc">Professional installation of natural and artificial turf for perfectly manicured lawns that always impress.</p>
+            </div>
+            <div class="svc-card fade-up d5">
+                <div class="svc-icon"><i class="fas fa-tree"></i></div>
+                <h3 class="svc-title">Plant Supply &amp; Installation</h3>
+                <p class="svc-desc">Sourcing and installing the finest tropical and ornamental plants to bring vibrant life and color to your space.</p>
+            </div>
+            <div class="svc-card fade-up d6">
+                <div class="svc-icon"><i class="fas fa-building"></i></div>
+                <h3 class="svc-title">Commercial Landscaping</h3>
+                <p class="svc-desc">Large-scale landscaping solutions for corporate offices, hotels, estates, and commercial developments.</p>
+            </div>
+            <div class="svc-card fade-up d7">
+                <div class="svc-icon"><i class="fas fa-tint"></i></div>
+                <h3 class="svc-title">Irrigation Systems</h3>
+                <p class="svc-desc">Smart, efficient irrigation systems designed to conserve water while keeping your landscape thriving.</p>
+            </div>
+            <div class="svc-card fade-up d8">
+                <div class="svc-icon"><i class="fas fa-tools"></i></div>
+                <h3 class="svc-title">Property Maintenance</h3>
+                <p class="svc-desc">Comprehensive property upkeep services ensuring pristine outdoor environments throughout the year.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why sec" id="why" aria-label="Why choose us">
+    <div class="why-ov"></div>
+    <div class="container">
+        <div class="sec-head fade-up">
+            <span class="badge" style="background:rgba(124,179,66,.2);border:1px solid var(--gold);color:var(--gold-light)">Why Choose Us</span>
+            <h2 class="sec-title">The <span>Ace Green</span> Difference</h2>
+            <div class="divider"></div>
+            <p class="sec-sub">We combine local expertise with world-class standards to deliver landscaping experiences that consistently exceed expectations.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card fade-up d1">
+                <div class="why-icon"><i class="fas fa-users"></i></div>
+                <h3 class="why-title">Experienced Team</h3>
+                <p class="why-desc">Our certified landscapers and designers bring years of expertise and genuine passion to every project.</p>
+            </div>
+            <div class="why-card fade-up d2">
+                <div class="why-icon"><i class="fas fa-gem"></i></div>
+                <h3 class="why-title">Quality Materials</h3>
+                <p class="why-desc">We use only premium-grade materials and plants sourced from trusted suppliers for lasting results.</p>
+            </div>
+            <div class="why-card fade-up d3">
+                <div class="why-icon"><i class="fas fa-tags"></i></div>
+                <h3 class="why-title">Affordable Pricing</h3>
+                <p class="why-desc">Competitive, transparent pricing with no hidden fees. World-class landscaping made accessible.</p>
+            </div>
+            <div class="why-card fade-up d4">
+                <div class="why-icon"><i class="fas fa-clock"></i></div>
+                <h3 class="why-title">Fast Delivery</h3>
+                <p class="why-desc">We respect your time — projects completed on schedule without compromising on quality or detail.</p>
+            </div>
+            <div class="why-card fade-up d5">
+                <div class="why-icon"><i class="fas fa-comments"></i></div>
+                <h3 class="why-title">Professional Consultation</h3>
+                <p class="why-desc">Free expert consultations to understand your vision and provide tailored solutions for your space.</p>
+            </div>
+            <div class="why-card fade-up d6">
+                <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="why-title">Satisfaction Guarantee</h3>
+                <p class="why-desc">We stand behind every project. Your complete satisfaction is our commitment and our standard.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio sec" id="portfolio" aria-label="Our portfolio">
+    <div class="container">
+        <div class="sec-head fade-up">
+            <span class="badge">Our Work</span>
+            <h2 class="sec-title">Our <span>Portfolio</span></h2>
+            <div class="divider"></div>
+            <p class="sec-sub">Explore our gallery of completed projects — each a testament to our craftsmanship, creativity, and commitment to excellence.</p>
+        </div>
+        <div class="port-grid">
+            <div class="port-item fade-up d1">
+                <img src="images/image 1.webp" alt="Outdoor garden design by Ace Green Landscaping">
+                <div class="port-ov"><div class="port-info"><h4>Outdoor Garden Design</h4><p>Residential · Accra</p></div></div>
+                <div class="port-zoom"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="port-item fade-up d2">
+                <img src="images/image 2.jpg" alt="Garden transformation by Ace Green">
+                <div class="port-ov"><div class="port-info"><h4>Garden Transformation</h4><p>Residential · Accra</p></div></div>
+                <div class="port-zoom"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="port-item fade-up d3">
+                <img src="images/image 4.jpg" alt="Premium pergola construction">
+                <div class="port-ov"><div class="port-info"><h4>Premium Pergola Build</h4><p>Commercial · East Legon</p></div></div>
+                <div class="port-zoom"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="port-item fade-up d4">
+                <img src="images/image 5.jpg" alt="Lush lawn installation by Ace Green">
+                <div class="port-ov"><div class="port-info"><h4>Lush Lawn Installation</h4><p>Residential · Achimota</p></div></div>
+                <div class="port-zoom"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="port-item fade-up d5">
+                <img src="images/image 7.jpg" alt="Commercial landscaping project">
+                <div class="port-ov"><div class="port-info"><h4>Commercial Landscaping</h4><p>Corporate · Airport Area</p></div></div>
+                <div class="port-zoom"><i class="fas fa-expand-alt"></i></div>
+            </div>
+            <div class="port-item fade-up d6">
+                <img src="images/image 3.webp" alt="Tropical plant installation">
+                <div class="port-ov"><div class="port-info"><h4>Tropical Plant Installation</h4><p>Residential · Cantonments</p></div></div>
+                <div class="port-zoom"><i class="fas fa-expand-alt"></i></div>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:50px">
+            <a href="#contact" class="btn btn-green fade-up"><i class="fas fa-images"></i> Start Your Project</a>
+        </div>
+    </div>
+</section>
+
+<!-- BEFORE & AFTER -->
+<section class="ba sec" id="before-after" aria-label="Before and after">
+    <div class="container">
+        <div class="sec-head fade-up">
+            <span class="badge">Transformation</span>
+            <h2 class="sec-title">Before <span>&amp;</span> After</h2>
+            <div class="divider"></div>
+            <p class="sec-sub">See the remarkable transformations we deliver — from bare ground to beautiful living spaces.</p>
+        </div>
+        <div class="ba-img-wrap fade-up">
+            <img src="images/after.webp" alt="Before and after landscaping transformation by Ace Green Landscaping">
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi sec" id="testimonials" aria-label="Client testimonials">
+    <div class="container">
+        <div class="sec-head fade-up">
+            <span class="badge">Testimonials</span>
+            <h2 class="sec-title">What Our <span>Clients Say</span></h2>
+            <div class="divider"></div>
+            <p class="sec-sub">Don't just take our word for it — here's what our satisfied clients have to say about working with Ace Green Landscaping.</p>
+        </div>
+        <div class="testi-grid">
+            <div class="testi-card fade-up d1">
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testi-text">"Top notch service, I really appreciate your output and time management. My home has been given a new look. I 100% approve them to everyone."</p>
+                <div class="testi-author">
+                    <div class="t-avatar" aria-hidden="true">AN</div>
+                    <div class="t-info"><h4>Anita Nkoah</h4><span>Residential Client · Accra</span></div>
+                </div>
+            </div>
+            <div class="testi-card fade-up d2">
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testi-text">"This Service Company arrived at my residence after we agreed on a date. Their service was swift, they provided a detailed estimate, and completed the project as requested. Top notch service."</p>
+                <div class="testi-author">
+                    <div class="t-avatar" aria-hidden="true">KE</div>
+                    <div class="t-info"><h4>Kwarteng Emmanuel</h4><span>Residential Client · Accra</span></div>
+                </div>
+            </div>
+            <div class="testi-card fade-up d3">
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testi-text">"Third time of using this company and another great success. The new pergolas installed look very nice and the quality is very good. Highly recommended."</p>
+                <div class="testi-author">
+                    <div class="t-avatar" aria-hidden="true">IM</div>
+                    <div class="t-info"><h4>Isabella Mascot</h4><span>Repeat Client · Accra</span></div>
+                </div>
+            </div>
+            <div class="testi-card fade-up d4">
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testi-text">"From the first contact we were impressed. Friendly, professional, respectful and extremely helpful team. Quality workmanship and excellent customer service."</p>
+                <div class="testi-author">
+                    <div class="t-avatar" aria-hidden="true">CB</div>
+                    <div class="t-info"><h4>Christian Badoo</h4><span>Commercial Client · Accra</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA STRIP -->
+<section class="cta-strip" aria-label="Call to action">
+    <div class="cta-strip-ov"></div>
+    <div class="container">
+        <h2 class="fade-up">Ready to Transform Your <span style="color:var(--gold-light)">Outdoor Space?</span></h2>
+        <p class="fade-up d1">Let's bring your vision to life. Get a free, no-obligation quote from Accra's premier landscaping team today.</p>
+        <div class="cta-btns fade-up d2">
+            <a href="#contact" class="btn btn-gold"><i class="fas fa-paper-plane"></i> Get Free Quote</a>
+            <a href="https://wa.me/233504251949" class="btn btn-outline" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact sec" id="contact" aria-label="Contact us">
+    <div class="container">
+        <div class="sec-head fade-up">
+            <span class="badge">Get In Touch</span>
+            <h2 class="sec-title">Contact <span>Us</span></h2>
+            <div class="divider"></div>
+            <p class="sec-sub">Ready to start your landscaping project? Reach out for a free consultation and quote — we respond within 24 hours.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="c-info fade-left">
+                <h3>Let's Create Something Beautiful</h3>
+                <p>We're here to help every step of the way. Reach out through any of these channels.</p>
+                <div class="c-item">
+                    <div class="c-item-ico"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="c-item-body">
+                        <h4>Our Location</h4>
+                        <p>Mbomou Street, Okaikoi North<br>Achimota, Accra, Ghana</p>
+                    </div>
+                </div>
+                <div class="c-item">
+                    <div class="c-item-ico"><i class="fas fa-phone-alt"></i></div>
+                    <div class="c-item-body">
+                        <h4>Phone Numbers</h4>
+                        <a href="tel:+233504251949">+233 50 425 1949</a><br>
+                        <a href="tel:+233500308716">+233 50 030 8716</a>
+                    </div>
+                </div>
+                <div class="c-item">
+                    <div class="c-item-ico"><i class="fas fa-clock"></i></div>
+                    <div class="c-item-body">
+                        <h4>Business Hours</h4>
+                        <p>Monday – Friday<br>9:00 AM – 5:00 PM</p>
+                    </div>
+                </div>
+                <div class="c-item">
+                    <div class="c-item-ico"><i class="fab fa-whatsapp"></i></div>
+                    <div class="c-item-body">
+                        <h4>WhatsApp</h4>
+                        <a href="https://wa.me/233504251949" target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a>
+                    </div>
+                </div>
+                <div class="c-socials">
+                    <a href="#" class="c-soc" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="c-soc" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="c-soc" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="c-soc" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="c-form-wrap fade-right">
+                <h3>Send Us a Message</h3>
+                <p>Fill out the form and we'll get back to you within 24 hours.</p>
+                <form id="contactForm" novalidate>
+                    <div class="form-row">
+                        <div class="fg">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                        </div>
+                        <div class="fg">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="fg">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="fg">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+233 XX XXX XXXX">
+                        </div>
+                    </div>
+                    <div class="fg">
+                        <label for="service">Service Interested In</label>
+                        <select id="service" name="service">
+                            <option value="">— Select a Service —</option>
+                            <option>Landscape Design</option>
+                            <option>Garden Maintenance</option>
+                            <option>Pergola Construction</option>
+                            <option>Lawn Installation</option>
+                            <option>Plant Supply &amp; Installation</option>
+                            <option>Commercial Landscaping</option>
+                            <option>Irrigation Systems</option>
+                            <option>Property Maintenance</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your project — location, size, timeline..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAP -->
+<div class="map-sec" aria-label="Map showing our location">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3970.268!2d-0.2305649!3d5.6166584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdf9b25ad6a36d3%3A0x26a8ee85fd2c0f7d!2sAchimota%2C%20Accra%2C%20Ghana!5e0!3m2!1sen!2s!4v1700000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Ace Green Landscaping — Achimota, Accra, Ghana">
+    </iframe>
+    <div class="map-card">
+        <h4><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:5px"></i>Ace Green Landscaping</h4>
+        <p>Mbomou Street, Okaikoi North<br>Achimota, Accra, Ghana</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer aria-label="Footer">
+    <div class="footer-top">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="f-brand">
+                    <img src="images/logo.png" alt="Ace Green Landscaping">
+                    <p>Ace Green Landscaping is Accra's premier landscaping and outdoor design company. We transform outdoor spaces into beautiful living environments with creativity, precision, and passion.</p>
+                    <div class="f-socials">
+                        <a href="#" class="f-soc" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="f-soc" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="f-soc" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" class="f-soc" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="f-col">
+                    <h4>Quick Links</h4>
+                    <ul class="f-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="f-col">
+                    <h4>Our Services</h4>
+                    <ul class="f-links">
+                        <li><a href="#services">Landscape Design</a></li>
+                        <li><a href="#services">Garden Maintenance</a></li>
+                        <li><a href="#services">Pergola Construction</a></li>
+                        <li><a href="#services">Lawn Installation</a></li>
+                        <li><a href="#services">Irrigation Systems</a></li>
+                        <li><a href="#services">Commercial Landscaping</a></li>
+                    </ul>
+                </div>
+                <div class="f-col">
+                    <h4>Contact Info</h4>
+                    <div class="f-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Mbomou Street, Okaikoi North, Achimota, Accra, Ghana</span>
+                    </div>
+                    <div class="f-contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <a href="tel:+233504251949" style="color:rgba(255,255,255,.6)">+233 50 425 1949</a><br>
+                            <a href="tel:+233500308716" style="color:rgba(255,255,255,.6)">+233 50 030 8716</a>
+                        </div>
+                    </div>
+                    <div class="f-contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Mon – Fri: 9:00 AM – 5:00 PM</span>
+                    </div>
+                    <div class="f-contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/233504251949" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,.6)">Chat on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bot">
+        <div class="container">
+            <div class="footer-bot-inner">
+                <p>&copy; 2024 Ace Green Landscaping. All rights reserved.</p>
+                <div class="footer-bot-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floats" role="complementary" aria-label="Quick contact">
+    <a href="https://wa.me/233504251949" class="float-btn float-wa" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+233504251949" class="float-btn float-call" aria-label="Call us" title="Call">
+        <i class="fas fa-phone"></i>
+    </a>
+    <button class="float-btn float-top" id="backTop" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+</div>
+
+<script>
+(function(){
+    // Navbar scroll
+    var nav = document.getElementById('nav');
+    var backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', function(){
+        var s = window.scrollY;
+        nav.classList.toggle('scrolled', s > 60);
+        backTop.classList.toggle('show', s > 400);
+    }, {passive:true});
+
+    backTop.addEventListener('click', function(){
+        window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    // Mobile nav
+    var hamburger = document.getElementById('hamburger');
+    var mobNav = document.getElementById('mobNav');
+    var mobClose = document.getElementById('mobClose');
+
+    function openNav(){
+        mobNav.classList.add('open');
+        hamburger.classList.add('open');
+        hamburger.setAttribute('aria-expanded','true');
+        document.body.style.overflow='hidden';
+    }
+    function closeNav(){
+        mobNav.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded','false');
+        document.body.style.overflow='';
+    }
+    hamburger.addEventListener('click', openNav);
+    mobClose.addEventListener('click', closeNav);
+    document.querySelectorAll('.mob-link').forEach(function(a){
+        a.addEventListener('click', closeNav);
+    });
+
+    // Smooth scroll for hash links
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+        a.addEventListener('click', function(e){
+            var t = document.querySelector(this.getAttribute('href'));
+            if(t){e.preventDefault();var top=t.getBoundingClientRect().top+window.scrollY-76;window.scrollTo({top:top,behavior:'smooth'});}
+        });
+    });
+
+    // Intersection Observer for reveal animations
+    var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+            if(en.isIntersecting) en.target.classList.add('vis');
+        });
+    },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(function(el){io.observe(el);});
+
+    // Contact form
+    var form = document.getElementById('contactForm');
+    form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var btn = form.querySelector('.form-btn');
+        var orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check-circle"></i> Message Sent — We\'ll be in touch!';
+        btn.style.background = 'linear-gradient(135deg,#25D366,#128C7E)';
+        btn.disabled = true;
+        setTimeout(function(){
+            btn.innerHTML = orig;
+            btn.style.background = '';
+            btn.disabled = false;
+            form.reset();
+        }, 4000);
+    });
+})();
+</script>
+</body>
+</html>
